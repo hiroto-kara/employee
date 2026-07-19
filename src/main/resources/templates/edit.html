@@ -1,0 +1,18 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>社員編集</title>
+</head>
+<body>
+    <h1>社員情報を編集する</h1>
+
+    <form th:action="@{/employees/update/{id}(id=${employee.id})}" method="post">
+        <label>名前:</label>
+        <input type="text" name="name" th:value="${employee.name}">
+        <label>給料:</label>
+        <input type="number" name="salary" th:value="${employee.salary}">
+        <button type="submit">更新</button>
+    </form>
+</body>    
+</html>

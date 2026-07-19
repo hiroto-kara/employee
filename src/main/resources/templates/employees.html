@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>社員一覧</title>
+</head>
+<body>
+    <h1>社員一覧</h1>
+
+    <h2>社員を検索する</h2>
+    <form action="/employees" method="get">
+        <input type="text" name="keyword" placeholder="名前入力">
+        <button type="submit">検索</button>
+    </form>
+
+    <h2>社員を追加する</h2>
+    <form action="/employees/add" method="post">
+        <label>名前:</label>
+        <input type="text" name="name">
+        <label>給料:</label>
+        <input type="number" name="salary">
+        <button type="submit">追加</button>
+    </form>
+
+    <table border="1">
+        <tr>
+            <th>社員名</th>
+            <th>給料</th>
+            <th>役職</th>
+            <th>操作</th>
+        </tr>
+        <tr th:each="employee : ${employees}">
+            <td th:text="${employee.name}"></td>
+            <td th:text="${employee.salary}"></td>
+            <td th:text="${employee.role}"></td>
+            <td>
+
+                <a th:href="@{/employees/edit/{id}(id=${employee.id})}">編集</a>
+                <form th:action="@{/employees/delete/{id}(id=${employee.id})}" method="post">
+                    <button type="submit">削除</button>
+                </form>
+            </td>
+        </tr>
+    </table>
+</body>
+</html>

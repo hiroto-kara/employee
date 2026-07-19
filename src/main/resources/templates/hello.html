@@ -1,0 +1,15 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>社員一覧</title>
+</head>
+<body>
+    <h1>社員一覧</h1>
+    
+    <ul>
+        <li th:each="name : ${names}" th:text="${name}"></li>
+    </ul>
+</body>
+</html>
+
